@@ -1,2 +1,9 @@
-# media-tools
-Browser interface for yt-dlp and File Converter on a connected Windows PC.
+# 개인 미디어 도구
+
+[웹 앱 열기](https://bentri1019.github.io/media-tools/)
+
+GitHub Pages에서 제공하는 브라우저용 미디어 도구입니다. 영상·오디오·이미지 파일은 사용 중인 기기에서 변환합니다. 브라우저가 가져올 수 있는 HTTPS 미디어 파일 주소를 입력해 직접 저장할 수도 있습니다.
+
+변환은 파일당 최대 32MB를 지원합니다. 유튜브 시청 페이지 등에서 스트림을 추출하는 기능은 GitHub Pages에서 실행되지 않습니다.
+
+[브라우저 변환 엔진의 라이선스와 소스](vendor/SOURCES.md)

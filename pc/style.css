@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  color: #142e29;
+  background: #eef4ef;
+  --muted: #49645c;
+  --accent: #08674f;
+  --line: #cbdad1;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.layout { max-width: 1000px; margin-inline: auto; padding: 60px 28px 72px; }
+.header { margin-bottom: 32px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -.065em; line-height: 1.15; margin: 12px 0 10px; }
+h2 { font-size: 1.25rem; letter-spacing: -.035em; }
+.subtitle, .card-heading p, .hint, #empty, .job-type { color: var(--muted); }
+.connection { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
+.connection::before { content: ""; width: 8px; height: 8px; background: #8b9f96; border-radius: 50%; }
+.connection.online::before { background: #138557; }
+.connect-actions { margin-top: 16px; font-size: .87rem; color: var(--muted); }
+.connect-actions p:empty { display: none; }
+.connect-actions button { margin: 8px 8px 0 0; padding: 6px 10px; min-height: 36px; }
+.connect-actions a { display: inline-block; margin-top: 4px; color: var(--accent); font-weight: 650; text-underline-offset: 3px; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 17px; padding: 25px; min-width: 0; }
+.card-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 24px; }
+.card-heading p { font-size: .85rem; }
+.tool-icon { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 12px; color: var(--accent); background: #e5f4eb; font: 650 1.55rem/1 system-ui; }
+form { display: grid; grid-template-rows: 24px 46px auto 46px 46px auto; gap: 8px; }
+label, legend { font-size: .88rem; font-weight: 650; }
+input, select, button { font: inherit; }
+input[type=url], input[type=file], select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #a6bcb0; border-radius: 8px; background: #fbfdfa; color: inherit; padding: 8px 11px; }
+input[type=file] { padding: 5px; }
+input::file-selector-button { background: #e5f4eb; color: #145740; border: 0; border-radius: 5px; padding: 5px 9px; margin-right: 8px; font: inherit; cursor: pointer; }
+fieldset { border: 0; padding: 0; margin: 8px 0 0; grid-row: 3 / span 2; min-width: 0; }
+.format-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
+.format-options label { position: relative; }
+.format-options input { position: absolute; top: 11px; left: 8px; accent-color: var(--accent); }
+.format-options span { display: flex; flex-direction: column; gap: 1px; border: 1px solid #a6bcb0; border-radius: 8px; padding: 7px 8px 7px 32px; cursor: pointer; }
+.format-options input:checked + span { background: #ebf7ee; border-color: var(--accent); }
+.format-options small { color: var(--muted); font-weight: 400; }
+#convert-form { grid-template-rows: 24px 46px 17px 17px 46px 46px auto; }
+#convert-form label[for=preset] { align-self: end; }
+.hint { line-height: 1.1; }
+button, .file-link { background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-weight: 700; text-align: center; }
+button:not(:disabled), .file-link { cursor: pointer; }
+button:not(:disabled):hover, .file-link:hover { background: #07543f; }
+button:disabled { background: #e5ebe6; color: #52675c; }
+:focus-visible { outline: 2px solid #187d61; outline-offset: 3px; }
+.form-status { font-size: .8rem; color: var(--muted); min-height: 1.25em; }
+.form-status.error, .job-error { color: #99371f; }
+.history { margin-top: 18px; }
+#empty { margin-top: 8px; font-size: .9rem; }
+#jobs { list-style: none; margin: 0; padding: 0; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.job-name { display: block; overflow-wrap: anywhere; }
+.job-type, .job-label { font-size: .82rem; }
+.job-label { color: var(--muted); }
+.job progress, .job-error { grid-column: 1 / -1; }
+progress { width: 100%; height: 9px; accent-color: var(--accent); }
+.job-error { font-size: .83rem; white-space: pre-line; overflow-wrap: anywhere; }
+.file-link { padding: 7px 12px; font-size: .82rem; text-decoration: none; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .layout { padding: 32px 15px 44px; }
+  .header { margin-bottom: 22px; }
+  .tools { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 18px; }
+  .card-heading { margin-bottom: 17px; }
+  .history { margin-top: 12px; }
+}

@@ -32,7 +32,12 @@ h2 { font-size: 1.25rem; letter-spacing: -.035em; }
 form { display: grid; grid-template-rows: 24px 46px auto 46px 46px auto; gap: 8px; }
 label, legend { font-size: .88rem; font-weight: 650; }
 input, select, button { font: inherit; }
-input[type=url], input[type=file], select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #a6bcb0; border-radius: 8px; background: #fbfdfa; color: inherit; padding: 8px 11px; }
+input[type=url], input[type=file], input[type=password], select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #a6bcb0; border-radius: 8px; background: #fbfdfa; color: inherit; padding: 8px 11px; }
+.access-form { grid-template-rows: 24px 46px 40px auto; margin-top: 12px; max-width: 360px; }
+.static-form { grid-template-rows: none; }
+.static-form .hint { font-size: .82rem; line-height: 1.45; }
+.static-form button { min-height: 44px; }
+.origin-link { color: var(--accent); font-size: .82rem; font-weight: 650; }
 input[type=file] { padding: 5px; }
 input::file-selector-button { background: #e5f4eb; color: #145740; border: 0; border-radius: 5px; padding: 5px 9px; margin-right: 8px; font: inherit; cursor: pointer; }
 fieldset { border: 0; padding: 0; margin: 8px 0 0; grid-row: 3 / span 2; min-width: 0; }
