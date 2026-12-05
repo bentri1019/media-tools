@@ -6,8 +6,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:*; base-uri 'none'; form-action 'self'">
   <title>개인 미디어 도구</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <main class="layout">
@@ -18,6 +18,7 @@
         <p class="subtitle">링크에서 미디어를 저장하거나 가지고 있는 파일의 형식을 바꿔 보세요.</p>
         <div class="connect-actions" id="connect-actions" hidden>
           <p id="connect-help"></p>
+          <button id="connect-now" type="button" hidden>이 PC에 연결</button>
           <a id="connect-link" rel="noreferrer">이 PC에서 연결 시작</a>
         </div>
       </div>

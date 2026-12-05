@@ -10,6 +10,7 @@ const convertStatus = document.querySelector('#convert-status');
 const connectActions = document.querySelector('#connect-actions');
 const connectHelp = document.querySelector('#connect-help');
 const connectLink = document.querySelector('#connect-link');
+const connectNow = document.querySelector('#connect-now');
 const hosted = location.origin === 'https://bentri1019.github.io';
 let pairing;
 let state;
@@ -139,6 +140,7 @@ async function refresh() {
     if (hosted) {
       renderJobs([]);
       message(connectHelp, '이 PC에서 도구가 실행 중인지 확인해 주세요. 브라우저가 이 PC 연결 권한을 요청하면 허용해 주세요.');
+      if (connectNow) connectNow.hidden = !pairing;
       connectActions.hidden = false;
     }
   }
@@ -191,7 +193,19 @@ convertForm.addEventListener('submit', (event) => {
 
 async function poll() {
   await refresh();
-  if (!hosted || pairing) setTimeout(poll, state?.busy ? 1200 : 3500);
+  if (!hosted || (pairing && state)) setTimeout(poll, state?.busy ? 1200 : 3500);
 }
+
+connectNow?.addEventListener('click', async () => {
+  connectNow.disabled = true;
+  await poll();
+  connectNow.disabled = false;
+});
 connectFromLocalPage();
-void poll();
+if (hosted && pairing && connectNow) {
+  message(connection, '이 PC에 연결할 준비가 됐습니다');
+  message(connectHelp, '아래 버튼을 누른 뒤 브라우저가 이 PC 연결 권한을 요청하면 허용해 주세요.');
+  connectNow.hidden = false;
+} else {
+  void poll();
+}
