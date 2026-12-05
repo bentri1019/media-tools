@@ -1,0 +1,5 @@
+*
+!cloud/
+!cloud/**
+!web/
+!web/style.css

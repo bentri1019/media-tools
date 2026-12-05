@@ -1,0 +1,11 @@
+services:
+  - name: bentri1019-media-tools
+    type: web
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    envVars:
+      - key: MEDIA_ACCESS_KEY
+        sync: false

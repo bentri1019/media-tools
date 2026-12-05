@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko" data-api="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>개인 미디어 도구</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="header">
+      <p class="connection" id="connection" role="status">클라우드 서버 연결 필요</p>
+      <h1>개인 미디어 도구</h1>
+      <p class="subtitle">링크에서 미디어를 저장하거나 파일 형식을 바꿔 보세요.</p>
+    </header>
+
+    <section class="card" id="access" aria-labelledby="access-title">
+      <h2 id="access-title">클라우드 도구 열기</h2>
+      <form id="access-form" class="access-form">
+        <label for="access-key">실행 암호</label>
+        <input id="access-key" type="password" required autocomplete="current-password" minlength="16" maxlength="128">
+        <button type="submit">연결</button>
+        <p class="form-status" id="access-message" role="status">서버가 대기 중이면 연결에 약 1분 걸릴 수 있습니다.</p>
+      </form>
+    </section>
+
+    <div id="workspace" hidden>
+      <div class="tools">
+        <section class="card" aria-labelledby="download-title">
+          <header class="card-heading"><span class="tool-icon" aria-hidden="true">↓</span><div><h2 id="download-title">미디어 다운로드</h2><p>yt-dlp</p></div></header>
+          <form id="download-form">
+            <label for="media-url">영상 주소</label>
+            <input id="media-url" type="url" placeholder="https://…" inputmode="url" maxlength="6000" required>
+            <fieldset>
+              <legend>저장 형식</legend>
+              <div class="format-options">
+                <label><input type="radio" name="format" value="mp4" checked><span><strong>MP4</strong><small>영상 · 최대 1080p</small></span></label>
+                <label><input type="radio" name="format" value="mp3"><span><strong>MP3</strong><small>오디오</small></span></label>
+              </div>
+            </fieldset>
+            <button type="submit" disabled>다운로드 시작</button>
+            <p class="form-status" id="download-message" role="status"></p>
+          </form>
+        </section>
+        <section class="card" aria-labelledby="convert-title">
+          <header class="card-heading"><span class="tool-icon" aria-hidden="true">⇄</span><div><h2 id="convert-title">파일 형식 변환</h2><p>FFmpeg</p></div></header>
+          <form id="convert-form">
+            <label for="input-file">원본 파일</label>
+            <input id="input-file" type="file" required>
+            <small class="hint">파일 1개 · 클라우드에서 처리 · 최대 32MB</small>
+            <label for="preset">변환 형식</label>
+            <select id="preset" required disabled><option value="">먼저 파일을 선택해 주세요</option></select>
+            <button type="submit" disabled>변환 시작</button>
+            <p class="form-status" id="convert-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+      <section class="card history" aria-labelledby="history-title">
+        <h2 id="history-title">최근 작업</h2>
+        <p id="result-note">완료 파일은 15분 안에 내려받아 주세요.</p>
+        <ul id="jobs" aria-label="작업 목록"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
